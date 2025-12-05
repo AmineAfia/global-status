@@ -14,7 +14,7 @@ export function startScheduler() {
 	// Run Collector every hour at minute 0
 	// "0 * * * *" = hourly
 	// "* * * * *" = every minute
-	cron.schedule("* * * * *", () => {
+	cron.schedule("0 * * * *", () => {
 		console.log("Running Collector Job...");
 		runCollectorJob().catch(console.error);
 	});
