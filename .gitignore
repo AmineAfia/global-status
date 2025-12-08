@@ -140,3 +140,6 @@ vite.config.ts.timestamp-*
 
 src/scripts/**
 src/scripts
+
+.pnpm-store/
+.pnpm-store/

@@ -1,6 +1,7 @@
 import cron from "node-cron";
 import { runDiscoveryJob } from "./discovery";
 import { runCollectorJob } from "./collector";
+import { runHistoryScraperJob } from "./history-scraper";
 
 export function startScheduler() {
 	console.log("Initializing Scheduler...");
@@ -17,6 +18,12 @@ export function startScheduler() {
 	cron.schedule("0 * * * *", () => {
 		console.log("Running Collector Job...");
 		runCollectorJob().catch(console.error);
+	});
+
+	// Run History backfill daily at midnight (UTC)
+	cron.schedule("0 0 * * *", () => {
+		console.log("Running History Scraper Job...");
+		runHistoryScraperJob().catch(console.error);
 	});
 
 	console.log(

@@ -1,0 +1,549 @@
+{
+    "page_status": {
+        "page": {
+            "name": "Claude",
+            "subdomain": "anthropic",
+            "domain": "status.claude.com",
+            "created_at": "2023-01-25T06:38:50.038Z",
+            "updated_at": "2025-12-08T06:10:55.608Z",
+            "url": "https://status.claude.com",
+            "hidden_from_search": false,
+            "css_body_background_color": "FAF9F5",
+            "css_font_color": "141413",
+            "css_light_font_color": "87867F",
+            "css_greens": "76AD2A",
+            "css_yellows": "FAA72A",
+            "css_oranges": "E86235",
+            "css_reds": "E04343",
+            "allow_page_subscribers": true,
+            "allow_incident_subscribers": true,
+            "notifications_from_email": null,
+            "allow_email_subscribers": true,
+            "allow_sms_subscribers": true,
+            "twitter_username": null,
+            "branding": "basic",
+            "support_url": "https://support.claude.com",
+            "allow_webhook_subscribers": true,
+            "css_border_color": "DEDCD1",
+            "css_graph_color": "2C84DB",
+            "css_link_color": "141413",
+            "page_description": null,
+            "activity_score": 3420,
+            "headline": "Claude API Status",
+            "viewers_must_be_team_members": false,
+            "ip_filters": null,
+            "css_blues": "2C84DB",
+            "time_zone": "UTC",
+            "notifications_reply_to_email": "support@anthropic.com",
+            "notifications_email_footer": "You received this email because you are subscribed to Claude's service status notifications.",
+            "allow_rss_atom_feeds": true,
+            "black_hole": null,
+            "over_allocations_cohort": null,
+            "over_allocations_resolved_at": null,
+            "custom_components_limit": null,
+            "allow_slack_subscribers": true,
+            "css_no_data": "B0AEA5",
+            "deleted_at": null,
+            "allow_teams_subscription": true,
+            "max_maintenance_automation_allowed": null,
+            "custom_email_template": false,
+            "hero_cover": {
+                "updated_at": null,
+                "original_url": "",
+                "size": null,
+                "normal_url": "",
+                "retina_url": ""
+            },
+            "transactional_logo": {
+                "updated_at": "2025-09-16T16:45:16.000+00:00",
+                "original_url": "//dka575ofm4ao0.cloudfront.net/pages-transactional_logos/original/362807/NEW_claude_status_banner-183284a4-558d-4835-b3a4-a601e0a4daa8.png",
+                "size": 47876,
+                "normal_url": "//dka575ofm4ao0.cloudfront.net/pages-transactional_logos/normal/362807/NEW_claude_status_banner-183284a4-558d-4835-b3a4-a601e0a4daa8.png",
+                "retina_url": "//dka575ofm4ao0.cloudfront.net/pages-transactional_logos/retina/362807/NEW_claude_status_banner-183284a4-558d-4835-b3a4-a601e0a4daa8.png"
+            },
+            "favicon_logo": {
+                "updated_at": "2025-09-16T16:45:21.000+00:00",
+                "size": 3534,
+                "url": "//dka575ofm4ao0.cloudfront.net/pages-favicon_logos/original/362807/NEW_spark-96-96-2225c423-f16f-42a4-b9d1-c58c10b998cb.png"
+            },
+            "email_logo": {
+                "updated_at": "2025-09-16T16:45:42.000+00:00",
+                "original_url": "//dka575ofm4ao0.cloudfront.net/pages-email_logos/original/362807/NEW_claude_status_email.png-d88779a1-c7b3-456d-b84e-1d0cdd4614e9.png",
+                "size": 50640,
+                "normal_url": "//dka575ofm4ao0.cloudfront.net/pages-email_logos/normal/362807/NEW_claude_status_email.png-d88779a1-c7b3-456d-b84e-1d0cdd4614e9.png",
+                "retina_url": "//dka575ofm4ao0.cloudfront.net/pages-email_logos/retina/362807/NEW_claude_status_email.png-d88779a1-c7b3-456d-b84e-1d0cdd4614e9.png"
+            },
+            "twitter_logo": {
+                "updated_at": null,
+                "size": null,
+                "url": ""
+            },
+            "id": "tymt9n04zgry",
+            "organization_id": "bq4z6w6cgm46"
+        }
+    },
+    "components": [
+        {
+            "status": "operational",
+            "name": "claude.ai",
+            "created_at": "2023-07-11T17:52:24.275Z",
+            "updated_at": "2025-12-05T11:18:24.460Z",
+            "position": 1,
+            "description": null,
+            "showcase": true,
+            "start_date": "2023-07-11T00:00:00.000Z",
+            "id": "rwppv331jlwc",
+            "group_id": null,
+            "page_id": "tymt9n04zgry",
+            "group": false,
+            "only_show_if_degraded": false
+        },
+        {
+            "status": "operational",
+            "name": "platform.claude.com (formerly console.anthropic.com)",
+            "created_at": "2023-07-11T17:52:49.982Z",
+            "updated_at": "2025-12-05T11:18:24.486Z",
+            "position": 2,
+            "description": null,
+            "showcase": true,
+            "start_date": "2023-07-11T00:00:00.000Z",
+            "id": "0qbwn08sd68x",
+            "group_id": null,
+            "page_id": "tymt9n04zgry",
+            "group": false,
+            "only_show_if_degraded": false
+        },
+        {
+            "status": "operational",
+            "name": "Claude API (api.anthropic.com)",
+            "created_at": "2023-07-11T17:53:10.880Z",
+            "updated_at": "2025-12-03T12:29:15.369Z",
+            "position": 3,
+            "description": null,
+            "showcase": true,
+            "start_date": "2023-07-11T00:00:00.000Z",
+            "id": "k8w3r06qmzrp",
+            "group_id": null,
+            "page_id": "tymt9n04zgry",
+            "group": false,
+            "only_show_if_degraded": false
+        },
+        {
+            "status": "operational",
+            "name": "Claude Code",
+            "created_at": "2025-05-22T21:35:29.822Z",
+            "updated_at": "2025-12-03T12:29:15.387Z",
+            "position": 5,
+            "description": null,
+            "showcase": true,
+            "start_date": "2025-02-06T00:00:00.000Z",
+            "id": "yyzkbfz2thpt",
+            "group_id": null,
+            "page_id": "tymt9n04zgry",
+            "group": false,
+            "only_show_if_degraded": false
+        }
+    ],
+    "months": [
+        {
+            "name": "December",
+            "year": 2025,
+            "starts_on": 1,
+            "days": 31,
+            "incidents": [
+                {
+                    "code": "6rrnsb1y0kbn",
+                    "name": "iOS Subscription Access Issues",
+                    "message": "Due to a bug introduced in Claude iOS app version 1.251117.1 (November 18), some Apple App Store users who purchased Pro and Max plans on or after November 24 did not receive proper access to their plans.\n\nThe mobile purchasing bug has been resolved. New purchases going forward will activate plans correctly.\n\nEngineering is still working on a fix to restore plans for already-impacted customers, expected to go live tomorrow.",
+                    "impact": "none",
+                    "timestamp": "Dec \u003cvar data-var='date'\u003e5\u003c/var\u003e, \u003cvar data-var='time'\u003e01:00\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "h183k7hqb9lk",
+                    "name": "Claude.ai is unavailable",
+                    "message": "This incident has been resolved.",
+                    "impact": "major",
+                    "timestamp": "Dec \u003cvar data-var='date'\u003e5\u003c/var\u003e, \u003cvar data-var='time'\u003e10:47\u003c/var\u003e - \u003cvar data-var='time'\u003e11:27\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "49cmvxrrk228",
+                    "name": "Claude.ai is unavailable",
+                    "message": "This incident has been resolved.",
+                    "impact": "critical",
+                    "timestamp": "Dec \u003cvar data-var='date'\u003e5\u003c/var\u003e, \u003cvar data-var='time'\u003e09:02\u003c/var\u003e - \u003cvar data-var='time'\u003e09:33\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "s8vj5mn9wvzf",
+                    "name": "Elevated Error Rates on Claude API Code Execution and Advanced File Analysis Tools",
+                    "message": "From 22:01 UTC to 00:48 UTC, the Code Execution tool on the Claude API and Advanced File Analysis tool on claude.ai experienced elevated error rates. This incident has been resolved.",
+                    "impact": "none",
+                    "timestamp": "Dec \u003cvar data-var='date'\u003e5\u003c/var\u003e, \u003cvar data-var='time'\u003e01:09\u003c/var\u003e - \u003cvar data-var='time'\u003e01:09\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "47tkhrwf5pl5",
+                    "name": "Elevated errors on Claude Haiku 4.5 and Opus 4.5",
+                    "message": "The incident started at 12:11 UTC and was fully mitigated at 12:18 UTC.",
+                    "impact": "major",
+                    "timestamp": "Dec \u003cvar data-var='date'\u003e3\u003c/var\u003e, \u003cvar data-var='time'\u003e12:20\u003c/var\u003e - \u003cvar data-var='time'\u003e12:29\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "qj71q3gqvvlk",
+                    "name": "Elevated errors on claude.ai",
+                    "message": "This incident has been resolved.",
+                    "impact": "major",
+                    "timestamp": "Dec \u003cvar data-var='date'\u003e2\u003c/var\u003e, \u003cvar data-var='time'\u003e16:34\u003c/var\u003e - \u003cvar data-var='time'\u003e18:07\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "2mkpsnk9nyg0",
+                    "name": "Investigating reports of increased latency",
+                    "message": "This incident has been resolved.",
+                    "impact": "minor",
+                    "timestamp": "Dec \u003cvar data-var='date'\u003e1\u003c/var\u003e, \u003cvar data-var='time'\u003e22:09\u003c/var\u003e - Dec \u003cvar data-var='date'\u003e2\u003c/var\u003e, \u003cvar data-var='time'\u003e00:15\u003c/var\u003e UTC"
+                }
+            ]
+        },
+        {
+            "name": "November",
+            "year": 2025,
+            "starts_on": 6,
+            "days": 30,
+            "incidents": [
+                {
+                    "code": "55p5hxp0wf3h",
+                    "name": "Elevated errors on Sonnet 4.5",
+                    "message": "This incident has been resolved.",
+                    "impact": "minor",
+                    "timestamp": "Nov \u003cvar data-var='date'\u003e30\u003c/var\u003e, \u003cvar data-var='time'\u003e18:57\u003c/var\u003e - \u003cvar data-var='time'\u003e21:16\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "xdd8z923lknw",
+                    "name": "Unable to enable extended thinking on first message",
+                    "message": "This incident has been resolved.",
+                    "impact": "minor",
+                    "timestamp": "Nov \u003cvar data-var='date'\u003e30\u003c/var\u003e, \u003cvar data-var='time'\u003e19:15\u003c/var\u003e - \u003cvar data-var='time'\u003e19:38\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "1wr14y0b18bj",
+                    "name": "Elevated errors for requests to Claude Haiku 4.5",
+                    "message": "This incident has been resolved.",
+                    "impact": "major",
+                    "timestamp": "Nov \u003cvar data-var='date'\u003e30\u003c/var\u003e, \u003cvar data-var='time'\u003e14:06\u003c/var\u003e - \u003cvar data-var='time'\u003e14:35\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "k01mpjb8k6r4",
+                    "name": "Elevated errors for requests to Claude 4.5 Sonnet 1M",
+                    "message": "This incident has been resolved.",
+                    "impact": "minor",
+                    "timestamp": "Nov \u003cvar data-var='date'\u003e27\u003c/var\u003e, \u003cvar data-var='time'\u003e09:10\u003c/var\u003e - \u003cvar data-var='time'\u003e09:40\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "5g213mxxlbsw",
+                    "name": "Elevated errors for requests to Claude Opus 4.5",
+                    "message": "This incident has been resolved.",
+                    "impact": "major",
+                    "timestamp": "Nov \u003cvar data-var='date'\u003e25\u003c/var\u003e, \u003cvar data-var='time'\u003e20:56\u003c/var\u003e - \u003cvar data-var='time'\u003e23:44\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "1y63m9yzpjn2",
+                    "name": "Elevated Error Rates on the API",
+                    "message": "This incident has been resolved.",
+                    "impact": "major",
+                    "timestamp": "Nov \u003cvar data-var='date'\u003e25\u003c/var\u003e, \u003cvar data-var='time'\u003e09:34\u003c/var\u003e - \u003cvar data-var='time'\u003e10:42\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "4w17zgs3tflt",
+                    "name": "Model usage attribution issues",
+                    "message": "We've identified and mitigated the issue. We've also reset usage limits for all users.",
+                    "impact": "minor",
+                    "timestamp": "Nov \u003cvar data-var='date'\u003e24\u003c/var\u003e, \u003cvar data-var='time'\u003e18:15\u003c/var\u003e - \u003cvar data-var='time'\u003e19:43\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "j7lh1qm56hwr",
+                    "name": "Elevated Errors on Claude Code",
+                    "message": "Some Claude Code users may have experienced higher than normal error rates. We have identified the issue and made a fix.",
+                    "impact": "none",
+                    "timestamp": "Nov \u003cvar data-var='date'\u003e24\u003c/var\u003e, \u003cvar data-var='time'\u003e16:00\u003c/var\u003e - \u003cvar data-var='time'\u003e16:00\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "538r2y9cjmhk",
+                    "name": "Elevated error rates on the API",
+                    "message": "This incident has been resolved.",
+                    "impact": "major",
+                    "timestamp": "Nov \u003cvar data-var='date'\u003e23\u003c/var\u003e, \u003cvar data-var='time'\u003e13:05\u003c/var\u003e - \u003cvar data-var='time'\u003e14:11\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "xbbf1wq2dlz7",
+                    "name": "Elevated errors on Sonnet 4, Sonnet 4.5 and Haiku 4.5",
+                    "message": "As of 3:55 PT / 11:55 UTC the level of errors on Sonnet 4.0 has returned to normal.",
+                    "impact": "major",
+                    "timestamp": "Nov \u003cvar data-var='date'\u003e20\u003c/var\u003e, \u003cvar data-var='time'\u003e08:10\u003c/var\u003e - \u003cvar data-var='time'\u003e12:03\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "k1tz1gsmm4b1",
+                    "name": "Increased error rate on Claude 4 Sonnet",
+                    "message": "This incident has been resolved.",
+                    "impact": "minor",
+                    "timestamp": "Nov \u003cvar data-var='date'\u003e19\u003c/var\u003e, \u003cvar data-var='time'\u003e02:00\u003c/var\u003e - \u003cvar data-var='time'\u003e05:27\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "p0svq4j6sk04",
+                    "name": "Elevated errors on claude.ai",
+                    "message": "This incident has been resolved.",
+                    "impact": "critical",
+                    "timestamp": "Nov \u003cvar data-var='date'\u003e18\u003c/var\u003e, \u003cvar data-var='time'\u003e12:03\u003c/var\u003e - \u003cvar data-var='time'\u003e15:20\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "4bvvh93qjl25",
+                    "name": "Elevated error rates to Sonnet 4.5 on Claude Code",
+                    "message": "This incident has been resolved.",
+                    "impact": "minor",
+                    "timestamp": "Nov \u003cvar data-var='date'\u003e18\u003c/var\u003e, \u003cvar data-var='time'\u003e08:55\u003c/var\u003e - \u003cvar data-var='time'\u003e09:52\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "9gm98llzp382",
+                    "name": "Issues with Claude.ai Research",
+                    "message": "This incident has been resolved.",
+                    "impact": "major",
+                    "timestamp": "Nov \u003cvar data-var='date'\u003e17\u003c/var\u003e, \u003cvar data-var='time'\u003e14:56\u003c/var\u003e - \u003cvar data-var='time'\u003e18:33\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "ry83c33qm9kt",
+                    "name": "issues with Claude Code remote and claude.ai file creation",
+                    "message": "This incident has been resolved.",
+                    "impact": "minor",
+                    "timestamp": "Nov \u003cvar data-var='date'\u003e17\u003c/var\u003e, \u003cvar data-var='time'\u003e14:00\u003c/var\u003e - \u003cvar data-var='time'\u003e15:14\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "v12r33t2y7w8",
+                    "name": "Elevated errors for requests to Claude 4.1 Opus",
+                    "message": "This incident has been resolved.",
+                    "impact": "minor",
+                    "timestamp": "Nov \u003cvar data-var='date'\u003e14\u003c/var\u003e, \u003cvar data-var='time'\u003e09:56\u003c/var\u003e - \u003cvar data-var='time'\u003e10:46\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "4t6zrdblnxdy",
+                    "name": "Elevated error rates with Sonnet 4.5 and Opus 4.1",
+                    "message": "This incident has been resolved.",
+                    "impact": "none",
+                    "timestamp": "Nov \u003cvar data-var='date'\u003e14\u003c/var\u003e, \u003cvar data-var='time'\u003e00:15\u003c/var\u003e - \u003cvar data-var='time'\u003e00:40\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "h46s65s799ch",
+                    "name": "Elevated errors on Claude.ai",
+                    "message": "This incident has been resolved.",
+                    "impact": "minor",
+                    "timestamp": "Nov \u003cvar data-var='date'\u003e11\u003c/var\u003e, \u003cvar data-var='time'\u003e20:50\u003c/var\u003e - \u003cvar data-var='time'\u003e22:44\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "4kv6xfjg5cz2",
+                    "name": "Elevated errors on Claude.ai",
+                    "message": "This incident has been resolved. We are continuing to monitor.",
+                    "impact": "none",
+                    "timestamp": "Nov \u003cvar data-var='date'\u003e11\u003c/var\u003e, \u003cvar data-var='time'\u003e12:59\u003c/var\u003e - \u003cvar data-var='time'\u003e13:39\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "tp0pm7zqm5lg",
+                    "name": "Elevated error rates for code execution tool",
+                    "message": "Between 17:20 and 22:30 UTC we observed elevated errors on /v1/messages API requests that used the code execution tool. The issue has now been resolved.",
+                    "impact": "minor",
+                    "timestamp": "Nov \u003cvar data-var='date'\u003e7\u003c/var\u003e, \u003cvar data-var='time'\u003e22:47\u003c/var\u003e - \u003cvar data-var='time'\u003e22:47\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "5l56lb3k3p1t",
+                    "name": "Elevated error rates on Files API",
+                    "message": "As of 18:01 UTC the files API has recovered",
+                    "impact": "none",
+                    "timestamp": "Nov \u003cvar data-var='date'\u003e7\u003c/var\u003e, \u003cvar data-var='time'\u003e17:59\u003c/var\u003e - \u003cvar data-var='time'\u003e19:26\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "tgtw1sqs9ths",
+                    "name": "Elevated errors for requests to Claude 4, 4.5 Sonnet and 4.5 Haiku",
+                    "message": "This incident has been resolved.",
+                    "impact": "none",
+                    "timestamp": "Nov \u003cvar data-var='date'\u003e7\u003c/var\u003e, \u003cvar data-var='time'\u003e14:29\u003c/var\u003e - \u003cvar data-var='time'\u003e14:56\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "hf246wspvzdt",
+                    "name": "Elevated errors for requests to Claude Sonnet 4.5",
+                    "message": "This incident has been resolved.",
+                    "impact": "minor",
+                    "timestamp": "Nov \u003cvar data-var='date'\u003e7\u003c/var\u003e, \u003cvar data-var='time'\u003e06:57\u003c/var\u003e - \u003cvar data-var='time'\u003e08:32\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "4k5y2v7rx9hb",
+                    "name": "Degraded outputs quality from Haiku 4.5",
+                    "message": "This incident has been resolved.",
+                    "impact": "minor",
+                    "timestamp": "Nov \u003cvar data-var='date'\u003e4\u003c/var\u003e, \u003cvar data-var='time'\u003e22:09\u003c/var\u003e - Nov \u003cvar data-var='date'\u003e5\u003c/var\u003e, \u003cvar data-var='time'\u003e17:41\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "3tyq3gbfj0k6",
+                    "name": "Elevated errors on claude.ai/code (Claude Code on the web)",
+                    "message": "This incident has been resolved.",
+                    "impact": "minor",
+                    "timestamp": "Nov \u003cvar data-var='date'\u003e5\u003c/var\u003e, \u003cvar data-var='time'\u003e03:06\u003c/var\u003e - \u003cvar data-var='time'\u003e03:07\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "tfh4xcb9jzn3",
+                    "name": "Elevated errors for requests to Claude 4 Sonnet",
+                    "message": "This incident has been resolved.",
+                    "impact": "minor",
+                    "timestamp": "Nov \u003cvar data-var='date'\u003e1\u003c/var\u003e, \u003cvar data-var='time'\u003e06:21\u003c/var\u003e - \u003cvar data-var='time'\u003e06:55\u003c/var\u003e UTC"
+                }
+            ]
+        },
+        {
+            "name": "October",
+            "year": 2025,
+            "starts_on": 3,
+            "days": 31,
+            "incidents": [
+                {
+                    "code": "s5f75jhwjs6g",
+                    "name": "Elevated errors on claude.ai",
+                    "message": "This incident has been resolved.",
+                    "impact": "minor",
+                    "timestamp": "Oct \u003cvar data-var='date'\u003e31\u003c/var\u003e, \u003cvar data-var='time'\u003e09:25\u003c/var\u003e - \u003cvar data-var='time'\u003e18:32\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "spwz6zkztbqh",
+                    "name": "Elevated errors for requests to Claude 4.1 Opus",
+                    "message": "This incident has been resolved.",
+                    "impact": "minor",
+                    "timestamp": "Oct \u003cvar data-var='date'\u003e31\u003c/var\u003e, \u003cvar data-var='time'\u003e10:37\u003c/var\u003e - \u003cvar data-var='time'\u003e11:40\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "zdxjv49ydg0f",
+                    "name": "Elevated errors for requests to Claude 4 Sonnet",
+                    "message": "This incident has been resolved.",
+                    "impact": "major",
+                    "timestamp": "Oct \u003cvar data-var='date'\u003e31\u003c/var\u003e, \u003cvar data-var='time'\u003e09:17\u003c/var\u003e - \u003cvar data-var='time'\u003e10:36\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "ggjp05h790b3",
+                    "name": "Increased latency on claude.ai",
+                    "message": "This incident has been resolved.",
+                    "impact": "minor",
+                    "timestamp": "Oct \u003cvar data-var='date'\u003e29\u003c/var\u003e, \u003cvar data-var='time'\u003e15:55\u003c/var\u003e - \u003cvar data-var='time'\u003e17:58\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "k1hywp210cxl",
+                    "name": "Elevated errors with uploading files to claude.ai",
+                    "message": "This incident has been resolved.",
+                    "impact": "major",
+                    "timestamp": "Oct \u003cvar data-var='date'\u003e28\u003c/var\u003e, \u003cvar data-var='time'\u003e15:34\u003c/var\u003e - \u003cvar data-var='time'\u003e22:00\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "bbk3s953nzvd",
+                    "name": "Elevated errors for requests to Claude 4.5 Haiku",
+                    "message": "This incident has been resolved.",
+                    "impact": "major",
+                    "timestamp": "Oct \u003cvar data-var='date'\u003e28\u003c/var\u003e, \u003cvar data-var='time'\u003e16:16\u003c/var\u003e - \u003cvar data-var='time'\u003e17:35\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "vknvjsgvplr4",
+                    "name": "Elevated errors for requests to Claude 4.5 Sonnet",
+                    "message": "This incident has been resolved.",
+                    "impact": "minor",
+                    "timestamp": "Oct \u003cvar data-var='date'\u003e27\u003c/var\u003e, \u003cvar data-var='time'\u003e16:39\u003c/var\u003e - \u003cvar data-var='time'\u003e17:30\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "5hn4twzn20px",
+                    "name": "file upload broken on /new",
+                    "message": "This incident has been resolved.",
+                    "impact": "minor",
+                    "timestamp": "Oct \u003cvar data-var='date'\u003e23\u003c/var\u003e, \u003cvar data-var='time'\u003e16:59\u003c/var\u003e - \u003cvar data-var='time'\u003e18:11\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "tm75470v3g1b",
+                    "name": "Elevated errors using Claude.ai connectors, API server tools, and API MCP Connectors",
+                    "message": "This incident has been resolved.",
+                    "impact": "major",
+                    "timestamp": "Oct \u003cvar data-var='date'\u003e22\u003c/var\u003e, \u003cvar data-var='time'\u003e20:25\u003c/var\u003e - \u003cvar data-var='time'\u003e22:45\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "9p2hsgclp30j",
+                    "name": "Elevated errors on Claude Opus 4.1 and Sonnet 4.5",
+                    "message": "This incident has been resolved.",
+                    "impact": "minor",
+                    "timestamp": "Oct \u003cvar data-var='date'\u003e22\u003c/var\u003e, \u003cvar data-var='time'\u003e07:29\u003c/var\u003e - \u003cvar data-var='time'\u003e09:36\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "0hwfzh2rnn1w",
+                    "name": "Elevated errors on Research on claude.ai",
+                    "message": "The issue affecting Research on claude.ai has been resolved. All systems are now operating normally. We apologize for any inconvenience caused.",
+                    "impact": "minor",
+                    "timestamp": "Oct \u003cvar data-var='date'\u003e22\u003c/var\u003e, \u003cvar data-var='time'\u003e00:16\u003c/var\u003e - \u003cvar data-var='time'\u003e02:10\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "qghly8qmbjcp",
+                    "name": "Elevated errors on Claude Opus 4.1",
+                    "message": "This incident has been resolved.",
+                    "impact": "minor",
+                    "timestamp": "Oct \u003cvar data-var='date'\u003e21\u003c/var\u003e, \u003cvar data-var='time'\u003e12:54\u003c/var\u003e - \u003cvar data-var='time'\u003e13:18\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "kfs1w8vywj9d",
+                    "name": "Claude.ai is unavailable",
+                    "message": "This incident has been resolved. We've identified a faulty edge proxy deployment that has been rolled back and are now investigating the root cause.",
+                    "impact": "critical",
+                    "timestamp": "Oct \u003cvar data-var='date'\u003e20\u003c/var\u003e, \u003cvar data-var='time'\u003e18:04\u003c/var\u003e - \u003cvar data-var='time'\u003e18:12\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "m05thlr411w6",
+                    "name": "Claude Desktop is unavailable",
+                    "message": "We have fixed the underlying root cause. You can restart your Claude Desktop app or reload it with Cmd+R (macOS) or Ctrl+R (Windows).",
+                    "impact": "major",
+                    "timestamp": "Oct \u003cvar data-var='date'\u003e17\u003c/var\u003e, \u003cvar data-var='time'\u003e15:47\u003c/var\u003e - \u003cvar data-var='time'\u003e16:10\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "6xlfx3mrb8ct",
+                    "name": "Elevated errors on claude.ai",
+                    "message": "This incident has been resolved.",
+                    "impact": "major",
+                    "timestamp": "Oct \u003cvar data-var='date'\u003e9\u003c/var\u003e, \u003cvar data-var='time'\u003e21:21\u003c/var\u003e - Oct \u003cvar data-var='date'\u003e10\u003c/var\u003e, \u003cvar data-var='time'\u003e00:34\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "lpfzpqcg3m2s",
+                    "name": "Elevated errors on Claude Sonnet 4.5",
+                    "message": "This incident has been resolved.",
+                    "impact": "minor",
+                    "timestamp": "Oct \u003cvar data-var='date'\u003e8\u003c/var\u003e, \u003cvar data-var='time'\u003e13:21\u003c/var\u003e - \u003cvar data-var='time'\u003e14:26\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "tn90hrpwz0bm",
+                    "name": "Elevated errors on Claude Opus 4",
+                    "message": "This incident has been resolved.",
+                    "impact": "minor",
+                    "timestamp": "Oct \u003cvar data-var='date'\u003e6\u003c/var\u003e, \u003cvar data-var='time'\u003e08:31\u003c/var\u003e - \u003cvar data-var='time'\u003e10:07\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "gr1vrcvz9jd4",
+                    "name": "Claude.ai, Claude Code, API, and console are experiencing degraded service",
+                    "message": "On October 3rd UTC (Oct 2nd PT), we experienced a service disruption affecting Claude.ai, Claude Code, and the Claude API and Console. The disruption began at approximately 1:17 AM UTC / 6:17 PM PT and was fully resolved by 3:47AM UTC / 8:47 PM PT, with all systems confirmed stable by 5:16AM UTC / 10:16 PM PT. The incident was triggered by an upstream provider error that exposed an unexpected issue in our infrastructure that affected both availability and recovery times.\n\nDuring this time, you may have experienced intermittent access issues or increased error rates and latency across our platform. We have taken immediate actions to mitigate the issue.\n\nAll systems are now operating normally. We apologize for any inconvenience this disruption may have caused.",
+                    "impact": "none",
+                    "timestamp": "Oct \u003cvar data-var='date'\u003e3\u003c/var\u003e, \u003cvar data-var='time'\u003e01:26\u003c/var\u003e - \u003cvar data-var='time'\u003e05:16\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "t0psk8bxg67z",
+                    "name": "Claude.ai Connectors are Unhealthy",
+                    "message": "This incident has been resolved.",
+                    "impact": "major",
+                    "timestamp": "Oct \u003cvar data-var='date'\u003e2\u003c/var\u003e, \u003cvar data-var='time'\u003e16:47\u003c/var\u003e - \u003cvar data-var='time'\u003e17:31\u003c/var\u003e UTC"
+                },
+                {
+                    "code": "3fq7j7zbfrkm",
+                    "name": "Elevated errors",
+                    "message": "The issue has been resolved (no regressions since we've been monitoring).",
+                    "impact": "minor",
+                    "timestamp": "Sep \u003cvar data-var='date'\u003e30\u003c/var\u003e, \u003cvar data-var='time'\u003e18:55\u003c/var\u003e - Oct \u003cvar data-var='date'\u003e1\u003c/var\u003e, \u003cvar data-var='time'\u003e15:01\u003c/var\u003e UTC"
+                }
+            ]
+        }
+    ],
+    "show_component_filter": true,
+    "show_uptime_calendar": true,
+    "component_filter": null,
+    "start_time": "2025-10-01T00:00:00Z",
+    "end_time": "2025-12-31T23:59:59Z"
+}
