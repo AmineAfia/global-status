@@ -125,11 +125,12 @@ export function extractUptimeData(html: string): any | undefined {
   if (!uptimeDataStr) return undefined;
 
   // Balance braces to find the correct closing brace
+  const str: string = uptimeDataStr;
   let depth = 0;
   let endPos = -1;
-  for (let i = 0; i < uptimeDataStr.length; i++) {
-    if (uptimeDataStr[i] === '{') depth++;
-    if (uptimeDataStr[i] === '}') {
+  for (let i = 0; i < str.length; i++) {
+    if (str[i] === '{') depth++;
+    if (str[i] === '}') {
       depth--;
       if (depth === 0) {
         endPos = i;
@@ -140,7 +141,7 @@ export function extractUptimeData(html: string): any | undefined {
 
   if (endPos === -1) return undefined;
 
-  const trimmed = uptimeDataStr.slice(0, endPos + 1);
+  const trimmed = str.slice(0, endPos + 1);
   return parseJsonLoose(trimmed);
 }
 
