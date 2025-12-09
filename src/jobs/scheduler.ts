@@ -21,8 +21,8 @@ export function startScheduler() {
 		runCollectorJob().catch(console.error);
 	});
 
-	// Run History backfill daily at midnight (UTC)
-	cron.schedule("0 * * * *", () => {
+	// Run History backfill every 2 hours
+	cron.schedule("0 */2 * * *", () => {
 		console.log("Running History Scraper Job...");
 		runHistoryScraperJob().catch(console.error);
 	});

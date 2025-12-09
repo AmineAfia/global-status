@@ -13,3 +13,4 @@ const scraperMap: Record<ProviderType, ScraperFn | null> = {
 export function getScraper(provider: ProviderType): ScraperFn | null {
   return scraperMap[provider] ?? null;
 }
+

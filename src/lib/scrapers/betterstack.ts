@@ -128,3 +128,4 @@ export async function fetchBetterStackHistory(
 
   return { daily, incidents };
 }
+
