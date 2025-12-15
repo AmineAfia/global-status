@@ -1,0 +1,1 @@
+ALTER TABLE "status_pages" ADD COLUMN "landing_page_url" text;

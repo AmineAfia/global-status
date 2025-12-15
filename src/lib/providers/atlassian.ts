@@ -16,8 +16,17 @@ export class AtlassianProvider extends BaseProvider {
   }
 
   getApiUrl(baseUrl: string): string {
-    if (baseUrl.includes('/api/v2')) return `${baseUrl.replace(/\/$/, '')}/summary.json`;
-    return `${baseUrl.replace(/\/$/, '')}/api/v2/summary.json`;
+    const cleaned = baseUrl.replace(/\/$/, '');
+
+    // Idempotency: if the full endpoint is already provided, keep it
+    if (cleaned.endsWith('/summary.json')) return cleaned;
+
+    // If user passed any "/api/v2/..." URL, normalize to "/api/v2/summary.json"
+    const apiV2Normalized = cleaned.replace(/\/api\/v2(?:\/.*)?$/, '/api/v2');
+    if (apiV2Normalized.includes('/api/v2')) return `${apiV2Normalized}/summary.json`;
+
+    // Otherwise assume landing page URL
+    return `${cleaned}/api/v2/summary.json`;
   }
 
   async fetchSnapshot(url: string): Promise<FetchResult> {

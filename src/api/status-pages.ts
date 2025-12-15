@@ -5,6 +5,7 @@ import { db } from '../db';
 import { statusPages } from '../db/schema';
 import { eq } from 'drizzle-orm';
 import { runDiscoveryJob } from '../jobs/discovery';
+import { deriveLandingPageUrl } from '../lib/providers/base';
 
 const app = new Hono();
 
@@ -32,6 +33,7 @@ app.post('/', zValidator('json', createPageSchema), async (c) => {
     const result = await db.insert(statusPages).values({
       name: body.name,
       url: body.url,
+      landingPageUrl: deriveLandingPageUrl(body.url),
     }).returning();
     
     // Trigger discovery immediately in background? Or let user trigger it?
