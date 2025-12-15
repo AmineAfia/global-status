@@ -16,7 +16,8 @@ export class BetterStackProvider extends BaseProvider {
   }
 
   getApiUrl(baseUrl: string): string {
-    return baseUrl.endsWith('/index.json') ? baseUrl : `${baseUrl.replace(/\/$/, '')}/index.json`;
+    const cleaned = baseUrl.replace(/\/$/, '');
+    return cleaned.endsWith('/index.json') ? cleaned : `${cleaned}/index.json`;
   }
 
   async fetchSnapshot(url: string): Promise<FetchResult> {

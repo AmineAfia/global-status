@@ -4,6 +4,7 @@ export const statusPages = pgTable('status_pages', {
   id: uuid('id').primaryKey().defaultRandom(),
   name: text('name').notNull(),
   url: text('url').notNull().unique(),
+  landingPageUrl: text('landing_page_url'),
   provider: text('provider').default('unknown'), // 'betterstack' | 'atlassian' | 'unknown'
   providerPageId: text('provider_page_id'),
   apiBaseUrl: text('api_base_url'),

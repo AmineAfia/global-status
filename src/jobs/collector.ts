@@ -38,8 +38,9 @@ export async function runCollectorJob() {
     }
 
     try {
-      console.log(`Fetching ${page.name} (${page.url})...`);
-      const result = await provider.fetchSnapshot(page.url);
+      const landingUrl = page.landingPageUrl || page.url;
+      console.log(`Fetching ${page.name} (${landingUrl})...`);
+      const result = await provider.fetchSnapshot(landingUrl);
 
       // Enrich with status_page_id
       snapshotsBatch.push({ 

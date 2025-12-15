@@ -8,6 +8,13 @@
       "when": 1764922851042,
       "tag": "0000_bright_the_call",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1765777521231,
+      "tag": "0001_skinny_zarek",
+      "breakpoints": true
     }
   ]
 }

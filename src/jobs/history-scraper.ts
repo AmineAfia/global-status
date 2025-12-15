@@ -57,8 +57,9 @@ export async function runHistoryScraperJob() {
 				}
 
 				try {
-					console.log(`Scraping history for ${page.name} (${page.url})...`);
-					const result = await scraper(page.url);
+					const landingUrl = page.landingPageUrl || page.url;
+					console.log(`Scraping history for ${page.name} (${landingUrl})...`);
+					const result = await scraper(landingUrl);
 					console.log(
 						`  Result: ${result.daily.length} daily, ${result.incidents?.length || 0} incidents`,
 					);
