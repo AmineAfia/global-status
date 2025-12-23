@@ -1,0 +1,34 @@
+DESCRIPTION >
+    Returns the latest page metadata by status_page_id.
+    Uses argMax to get the most recent ingested record per page.
+
+NODE endpoint
+SQL >
+    %
+    SELECT 
+        status_page_id,
+        provider,
+        argMax(provider_page_id, ingested_at) as provider_page_id,
+        argMax(page_name, ingested_at) as page_name,
+        argMax(url, ingested_at) as url,
+        argMax(domain, ingested_at) as domain,
+        argMax(subdomain, ingested_at) as subdomain,
+        argMax(time_zone, ingested_at) as time_zone,
+        argMax(headline, ingested_at) as headline,
+        argMax(support_url, ingested_at) as support_url,
+        argMax(source_created_at, ingested_at) as source_created_at,
+        argMax(source_updated_at, ingested_at) as source_updated_at,
+        max(ingested_at) as last_ingested_at
+    FROM status_page_metadata
+    WHERE 1=1
+    {% if defined(status_page_id) %}
+        AND status_page_id = {{ String(status_page_id) }}
+    {% end %}
+    {% if defined(provider) %}
+        AND provider = {{ String(provider) }}
+    {% end %}
+    GROUP BY status_page_id, provider
+    ORDER BY last_ingested_at DESC
+    LIMIT {{ Int32(limit, 100) }}
+
+TYPE ENDPOINT

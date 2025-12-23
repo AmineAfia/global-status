@@ -1,0 +1,23 @@
+DESCRIPTION >
+    Stores component metadata from history.json components[] beyond hourly status snapshots.
+    Append-only dimension table - query latest with argMax(..., ingested_at).
+    Join keys: status_page_id + component_id.
+
+SCHEMA >
+    status_page_id String `json:$.status_page_id`,
+    provider String `json:$.provider`,
+    provider_page_id String `json:$.provider_page_id`,
+    component_id String `json:$.component_id`,
+    component_name String `json:$.component_name`,
+    group_id Nullable(String) `json:$.group_id`,
+    is_group UInt8 `json:$.is_group`,
+    position Nullable(Int32) `json:$.position`,
+    start_date Nullable(Date) `json:$.start_date`,
+    showcase Nullable(UInt8) `json:$.showcase`,
+    only_show_if_degraded Nullable(UInt8) `json:$.only_show_if_degraded`,
+    source_created_at Nullable(DateTime64(3)) `json:$.source_created_at`,
+    source_updated_at Nullable(DateTime64(3)) `json:$.source_updated_at`,
+    raw String `json:$.raw`,
+    ingested_at DateTime64(3) `json:$.ingested_at` DEFAULT now64(3)
+
+

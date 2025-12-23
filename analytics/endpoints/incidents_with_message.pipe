@@ -1,0 +1,57 @@
+DESCRIPTION >
+    Joins incidents with incident_history_cards to expose message field.
+    Returns incidents enriched with history card message when available.
+
+NODE endpoint
+SQL >
+    %
+    SELECT 
+        i.incident_id,
+        i.status_page_id,
+        i.provider,
+        i.provider_incident_id,
+        i.name,
+        i.impact,
+        i.status,
+        i.started_at,
+        i.resolved_at,
+        i.url,
+        argMax(c.message, c.ingested_at) as message,
+        argMax(c.timestamp_raw, c.ingested_at) as timestamp_raw,
+        argMax(c.month, c.ingested_at) as card_month,
+        argMax(c.year, c.ingested_at) as card_year
+    FROM incidents i
+    LEFT JOIN incident_history_cards c 
+        ON i.provider_incident_id = c.provider_incident_id 
+        AND i.status_page_id = c.status_page_id
+    WHERE 1=1
+    {% if defined(status_page_id) %}
+        AND i.status_page_id = {{ String(status_page_id) }}
+    {% end %}
+    {% if defined(provider) %}
+        AND i.provider = {{ String(provider) }}
+    {% end %}
+    {% if defined(status) %}
+        AND i.status = {{ String(status) }}
+    {% end %}
+    {% if defined(start_date) %}
+        AND i.started_at >= {{ DateTime64(start_date) }}
+    {% end %}
+    {% if defined(end_date) %}
+        AND i.started_at <= {{ DateTime64(end_date) }}
+    {% end %}
+    GROUP BY 
+        i.incident_id,
+        i.status_page_id,
+        i.provider,
+        i.provider_incident_id,
+        i.name,
+        i.impact,
+        i.status,
+        i.started_at,
+        i.resolved_at,
+        i.url
+    ORDER BY i.started_at DESC
+    LIMIT {{ Int32(limit, 100) }}
+
+TYPE ENDPOINT
