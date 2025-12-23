@@ -1,0 +1,51 @@
+NODE buckets
+SQL >
+    %
+    SELECT
+        name as provider,
+        toStartOfInterval(started_at, INTERVAL {{ Int32(bucket_minutes, 60) }} MINUTE) as bucket_ts
+    FROM incidents
+    WHERE started_at >= now() - INTERVAL {{ Int32(lookback_days, 90) }} DAY
+      AND NOT startsWith(name, '_system_metadata:')
+      AND NOT startsWith(name, '_system_')
+      AND NOT match(name, '^[^:\\\\s]{1,40}:[A-Za-z0-9+/=_-]{40,}$')
+      AND NOT (length(name) > 80 AND position(name, ' ') = 0)
+    GROUP BY provider, bucket_ts
+
+NODE pair_counts
+SQL >
+    %
+    SELECT
+        a.provider as provider_a,
+        b.provider as provider_b,
+        count() as shared_buckets
+    FROM buckets a
+    JOIN buckets b ON a.bucket_ts = b.bucket_ts
+    WHERE a.provider < b.provider
+    GROUP BY provider_a, provider_b
+    HAVING shared_buckets >= {{ Int32(min_shared_buckets, 2) }}
+
+NODE total_counts
+SQL >
+    SELECT
+        provider,
+        count() as total_buckets
+    FROM buckets
+    GROUP BY provider
+
+NODE endpoint
+SQL >
+    SELECT
+        p.provider_a as provider_a,
+        p.provider_b as provider_b,
+        p.shared_buckets as shared_buckets,
+        ta.total_buckets as total_buckets_a,
+        tb.total_buckets as total_buckets_b,
+        toFloat32(p.shared_buckets) / (ta.total_buckets + tb.total_buckets - p.shared_buckets) as jaccard_index
+    FROM pair_counts p
+    JOIN total_counts ta ON p.provider_a = ta.provider
+    JOIN total_counts tb ON p.provider_b = tb.provider
+    ORDER BY jaccard_index DESC
+    LIMIT 50
+
+TYPE ENDPOINT

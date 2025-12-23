@@ -1,0 +1,17 @@
+NODE endpoint
+SQL >
+    %
+    SELECT
+        name as provider,
+        count() as total_incidents,
+        avg(dateDiff('minute', started_at, resolved_at)) as avg_resolution_time_mins,
+        countIf(impact = 'critical') as critical_count
+    FROM incidents
+    WHERE started_at >= now() - INTERVAL 90 DAY
+    {% if defined(provider_names) %}
+        AND name IN {{ Array(provider_names, 'String') }}
+    {% end %}
+    GROUP BY name
+
+TYPE ENDPOINT
+

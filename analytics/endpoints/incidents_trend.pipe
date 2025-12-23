@@ -1,0 +1,16 @@
+NODE endpoint
+SQL >
+    %
+    SELECT
+        formatDateTime(toStartOfHour(started_at), '%Y-%m-%dT%H:%M:%S') as time,
+        if(match(lowerUTF8(name), '(^|[^a-z])mainten'), 'maintenance', impact) as impact,
+        count() as incidents
+    FROM incidents
+    WHERE started_at >= now() - INTERVAL {{ Int32(lookback_days, 7) }} DAY
+    {% if defined(provider_names) %}
+      AND name IN {{ Array(provider_names, 'String') }}
+    {% end %}
+    GROUP BY time, impact
+    ORDER BY time ASC
+
+TYPE ENDPOINT

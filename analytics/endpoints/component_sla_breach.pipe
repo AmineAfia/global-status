@@ -1,0 +1,15 @@
+NODE endpoint
+SQL >
+    %
+    SELECT
+        status_page_id,
+        avg(uptime_pct) AS avg_uptime
+    FROM component_daily_history
+    WHERE date >= today() - INTERVAL 30 DAY
+    {% if defined(provider_ids) %}
+        AND status_page_id IN {{ Array(provider_ids, 'String') }}
+    {% end %}
+    GROUP BY status_page_id
+
+TYPE ENDPOINT
+

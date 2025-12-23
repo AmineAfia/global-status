@@ -1,0 +1,16 @@
+NODE endpoint
+SQL >
+    %
+    SELECT
+        formatDateTime(date, '%Y-%m-%dT%H:%M:%S') as time,
+        avg(uptime_pct) as availability
+    FROM component_daily_history
+    WHERE date >= today() - INTERVAL {{ Int32(availability_days, 30) }} DAY
+    {% if defined(provider_ids) %}
+        AND status_page_id IN {{ Array(provider_ids, 'String') }}
+    {% end %}
+    GROUP BY date
+    ORDER BY date ASC
+
+TYPE ENDPOINT
+

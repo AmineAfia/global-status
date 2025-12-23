@@ -1,0 +1,21 @@
+NODE endpoint
+SQL >
+    %
+    SELECT 
+        status_page_id,
+        component_id,
+        component_name,
+        argMax(status, date) as status,
+        argMax(uptime_pct, date) as uptime_pct,
+        argMax(date, date) as last_updated
+    FROM component_daily_history
+    WHERE date >= today() - INTERVAL 1 DAY
+    {% if defined(provider_ids) %}
+        AND status_page_id IN {{ Array(provider_ids, 'String') }}
+    {% end %}
+    GROUP BY status_page_id, component_id, component_name
+    ORDER BY status_page_id ASC, component_name ASC
+    LIMIT 100
+
+TYPE ENDPOINT
+

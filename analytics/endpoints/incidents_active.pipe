@@ -1,0 +1,22 @@
+NODE endpoint
+SQL >
+    %
+    SELECT 
+        name as provider,
+        provider as source,
+        impact,
+        status,
+        started_at,
+        url
+    FROM incidents
+    WHERE status != 'resolved'
+      AND NOT startsWith(name, '_system_metadata:')
+      AND NOT startsWith(name, '_system_')
+      AND NOT match(lowerUTF8(name), '(^|[^a-z])mainten') -- maintenance / maintenance-related titles
+    {% if defined(provider_names) %}
+      AND name IN {{ Array(provider_names, 'String') }}
+    {% end %}
+    ORDER BY started_at DESC
+    LIMIT 50
+
+TYPE ENDPOINT

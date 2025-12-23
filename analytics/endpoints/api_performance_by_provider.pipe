@@ -1,0 +1,29 @@
+NODE endpoint
+SQL >
+    %
+    SELECT 
+        provider_name,
+        count() AS total_calls,
+        round(avg(latency_ms), 2) AS avg_latency_ms,
+        round(min(latency_ms), 2) AS min_latency_ms,
+        round(max(latency_ms), 2) AS max_latency_ms,
+        countIf(error_message IS NOT NULL) AS error_count,
+        round(countIf(error_message IS NOT NULL) * 100.0 / count(), 2) AS error_rate_percent,
+        countIf(http_status_code >= 200 AND http_status_code < 300) AS success_count,
+        countIf(http_status_code >= 300 AND http_status_code < 400) AS redirect_count,
+        countIf(http_status_code >= 400 AND http_status_code < 500) AS client_error_count,
+        countIf(http_status_code >= 500) AS server_error_count
+    FROM api_performance
+    WHERE organization_id = {{ String(orgId, 'org_001', description='Organization ID to filter by', required=True) }}
+        AND timestamp >= CASE 
+            WHEN {{ String(timeframe, '7d', description='Timeframe: 1d, 7d, 30d, 60d, 90d', required=False) }} = '1d' THEN now64(3) - INTERVAL 1 DAY
+            WHEN {{ String(timeframe, '7d', description='Timeframe: 1d, 7d, 30d, 60d, 90d', required=False) }} = '7d' THEN now64(3) - INTERVAL 7 DAY
+            WHEN {{ String(timeframe, '7d', description='Timeframe: 1d, 7d, 30d, 60d, 90d', required=False) }} = '30d' THEN now64(3) - INTERVAL 30 DAY
+            WHEN {{ String(timeframe, '7d', description='Timeframe: 1d, 7d, 30d, 60d, 90d', required=False) }} = '60d' THEN now64(3) - INTERVAL 60 DAY
+            WHEN {{ String(timeframe, '7d', description='Timeframe: 1d, 7d, 30d, 60d, 90d', required=False) }} = '90d' THEN now64(3) - INTERVAL 90 DAY
+            ELSE now64(3) - INTERVAL 7 DAY
+        END
+    GROUP BY provider_name
+    ORDER BY provider_name ASC
+TYPE ENDPOINT
+

@@ -14,3 +14,4 @@ export function getScraper(provider: ProviderType): ScraperFn | null {
   return scraperMap[provider] ?? null;
 }
 
+

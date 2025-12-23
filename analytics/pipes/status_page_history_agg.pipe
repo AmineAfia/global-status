@@ -1,0 +1,40 @@
+DESCRIPTION >
+    Aggregates daily status metrics per status page by taking the worst-case component status.
+    This reduces data volume for the initial grid view.
+
+TOKEN "status_page_history_agg_endpoint_read" READ
+
+NODE page_daily_stats
+SQL >
+    %
+    SELECT
+        status_page_id,
+        provider,
+        date,
+        count() as total_components,
+        -- Calculate availability score (average of component availability)
+        -- We don't have availability numeric in component_daily_history directly for all rows
+        -- but we can infer score from status
+        avg(
+            CASE
+                WHEN status IN ('down', 'critical', 'major_outage') THEN 0.0
+                WHEN status IN ('degraded', 'partial_outage', 'degraded_performance') THEN 0.5
+                ELSE 1.0
+            END
+        ) as availability_score,
+        -- Determine worst status for the day
+        argMax(status, 
+            CASE 
+                WHEN status IN ('down', 'critical', 'major_outage') THEN 3
+                WHEN status IN ('degraded', 'partial_outage', 'degraded_performance') THEN 2
+                ELSE 1
+            END
+        ) as daily_status
+    FROM component_daily_history
+    WHERE date >= now() - interval {{Int32(history_days, 90)}} day
+    {% if defined(provider_ids) %}
+      AND status_page_id IN {{Array(provider_ids, 'String')}}
+    {% end %}
+    GROUP BY status_page_id, provider, date
+    ORDER BY date DESC
+

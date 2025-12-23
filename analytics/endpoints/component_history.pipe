@@ -1,0 +1,25 @@
+NODE endpoint
+SQL >
+    %
+    SELECT
+        status_page_id,
+        component_id,
+        component_name,
+        date as day,
+        status
+    FROM component_daily_history
+    WHERE date >= today() - INTERVAL {{ Int32(history_days, 90) }} DAY
+    AND (status_page_id, component_id) IN (
+        SELECT status_page_id, component_id
+        FROM component_daily_history
+        {% if defined(provider_ids) %}
+            WHERE status_page_id IN {{ Array(provider_ids, 'String') }}
+        {% end %}
+        GROUP BY status_page_id, component_id
+        ORDER BY count() DESC
+        LIMIT 100
+    )
+    ORDER BY day ASC, status_page_id ASC, component_id ASC
+
+TYPE ENDPOINT
+

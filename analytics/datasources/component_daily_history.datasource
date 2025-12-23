@@ -1,0 +1,17 @@
+DESCRIPTION >
+    Stores daily component snapshots with normalized metrics for status page monitoring.
+    All timestamps are stored in UTC timezone for consistent global access.
+
+SCHEMA >
+    status_page_id String `json:$.status_page_id`,
+    provider String `json:$.provider`,
+    component_id String `json:$.component_id`,
+    component_name String `json:$.component_name`,
+    date Date `json:$.date`,
+    status String `json:$.status`,
+    uptime_pct Nullable(Float32) `json:$.uptime_pct`,
+    timezone Nullable(String) `json:$.timezone`,
+    source_ts DateTime64(3) `json:$.source_ts`,
+    raw_source String `json:$.raw_source`
+
+

@@ -1,0 +1,15 @@
+DESCRIPTION >
+    Stores the high-level status of a page at a point in time.
+    All timestamps are stored in UTC timezone for consistent global access.
+
+SCHEMA >
+    snapshot_ts DateTime64(3) `json:$.snapshot_ts`,
+    status_page_id String `json:$.status_page_id`,
+    provider String `json:$.provider`,
+    aggregate_status String `json:$.aggregate_status`,
+    aggregate_status_raw String `json:$.aggregate_status_raw`,
+    timezone String `json:$.timezone`,
+    ingested_at DateTime64(3) `json:$.ingested_at` DEFAULT now64(3)
+
+
+

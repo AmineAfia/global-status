@@ -1,0 +1,17 @@
+DESCRIPTION >
+    Stores the status of individual components per page per hour.
+    All timestamps are stored in UTC timezone for consistent global access.
+
+SCHEMA >
+    snapshot_ts DateTime64(3) `json:$.snapshot_ts`,
+    status_page_id String `json:$.status_page_id`,
+    provider String `json:$.provider`,
+    component_id String `json:$.component_id`,
+    component_name String `json:$.component_name`,
+    component_group_name Nullable(String) `json:$.component_group_name`,
+    component_status String `json:$.component_status`,
+    component_status_raw String `json:$.component_status_raw`,
+    provider_daily_availability Nullable(Float32) `json:$.provider_daily_availability`
+
+
+

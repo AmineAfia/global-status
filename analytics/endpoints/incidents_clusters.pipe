@@ -1,0 +1,21 @@
+NODE endpoint
+SQL >
+    %
+    WITH
+        {{ Int32(bucket_minutes, 60) }} as bucket_mins,
+        toStartOfInterval(started_at, INTERVAL bucket_mins MINUTE) as cluster_start
+    SELECT
+        cluster_start,
+        cluster_start + INTERVAL bucket_mins MINUTE as cluster_end,
+        count() as incident_count,
+        uniqExact(name) as provider_count,
+        groupArray(name) as providers
+    FROM incidents
+    WHERE started_at >= now() - INTERVAL {{ Int32(lookback_days, 30) }} DAY
+    GROUP BY cluster_start
+    HAVING incident_count >= {{ Int32(min_incidents, 3) }}
+    ORDER BY incident_count DESC
+    LIMIT 50
+
+TYPE ENDPOINT
+

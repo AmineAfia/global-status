@@ -1,0 +1,18 @@
+DESCRIPTION >
+    Append-only log of incidents.
+    All timestamps are stored in UTC timezone for consistent global access.
+
+SCHEMA >
+    incident_id String `json:$.incident_id`,
+    status_page_id String `json:$.status_page_id`,
+    provider String `json:$.provider`,
+    provider_incident_id String `json:$.provider_incident_id`,
+    name String `json:$.name`,
+    impact String `json:$.impact`,
+    status String `json:$.status`,
+    started_at DateTime64(3) `json:$.started_at`,
+    resolved_at Nullable(DateTime64(3)) `json:$.resolved_at`,
+    url String `json:$.url`
+
+
+

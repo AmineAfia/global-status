@@ -1,0 +1,10 @@
+DESCRIPTION >
+    Endpoint to access aggregated daily status metrics per status page by taking the worst-case component status.
+    This reduces data volume for the initial grid view.
+
+NODE endpoint
+SQL >
+    SELECT *
+    FROM status_page_history_agg
+
+TYPE ENDPOINT

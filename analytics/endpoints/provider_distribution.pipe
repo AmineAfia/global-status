@@ -1,0 +1,17 @@
+NODE endpoint
+SQL >
+    %
+    SELECT
+        provider,
+        countDistinct(status_page_id) AS pages
+    FROM status_page_snapshots
+    WHERE snapshot_ts >= now() - INTERVAL {{ Int32(lookback_hours, 24) }} HOUR
+    {% if defined(provider_ids) %}
+        AND status_page_id IN {{ Array(provider_ids, 'String') }}
+    {% end %}
+    GROUP BY provider
+    ORDER BY pages DESC
+    LIMIT 20
+
+TYPE ENDPOINT
+

@@ -1,0 +1,19 @@
+DESCRIPTION >
+    API performance tracking data for monitoring external API calls
+    All timestamps are stored in UTC timezone for consistent global access.
+
+SCHEMA >
+    provider_name String `json:$.provider_name`,
+    provider_url String `json:$.provider_url`,
+    http_status_code Int32 `json:$.http_status_code`,
+    latency_ms Int32 `json:$.latency_ms`,
+    error_message Nullable(String) `json:$.error_message`,
+    source_region String `json:$.source_region`,
+    user_id String `json:$.user_id`,
+    organization_id String `json:$.organization_id`,
+    account_id String `json:$.account_id`,
+    timestamp DateTime64(3) `json:$.timestamp` DEFAULT now64(3)
+
+FORWARD_QUERY >
+  SELECT provider_name, provider_url, http_status_code, latency_ms, error_message, source_region, user_id, organization_id, account_id, CAST(timestamp, 'DateTime64(3)') AS timestamp
+

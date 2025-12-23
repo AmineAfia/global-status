@@ -1,0 +1,36 @@
+NODE endpoint
+SQL >
+    %
+    SELECT 
+        formatDateTime(
+            CASE 
+                WHEN {{ String(timeframe, '7d', description='Timeframe: 1d, 7d, 30d, 60d, 90d', required=False) }} = '1d'
+                    THEN toStartOfHour(timestamp)
+                WHEN {{ String(timeframe, '7d', description='Timeframe: 1d, 7d, 30d, 60d, 90d', required=False) }} = '7d'
+                    THEN toStartOfInterval(timestamp, INTERVAL 6 HOUR)
+                WHEN {{ String(timeframe, '7d', description='Timeframe: 1d, 7d, 30d, 60d, 90d', required=False) }} IN ('30d', '60d', '90d')
+                    THEN toStartOfDay(timestamp)
+                ELSE toStartOfDay(timestamp)
+            END,
+            '%Y-%m-%dT%H:%M:%S'
+        ) AS minute,
+        count() AS total_calls,
+        countIf(http_status_code >= 200 AND http_status_code < 300) AS success_count,
+        countIf(error_message IS NOT NULL) AS error_count,
+        round(avg(latency_ms), 2) AS avg_latency_ms,
+        round(countIf(error_message IS NOT NULL) * 100.0 / count(), 2) AS error_rate_percent
+    FROM api_performance
+    WHERE organization_id = {{ String(orgId, 'org_001', description='Organization ID to filter by', required=True) }}
+        AND provider_name = {{ String(providerName, 'openai', description='Provider name to filter by', required=True) }}
+        AND timestamp >= CASE 
+            WHEN {{ String(timeframe, '7d', description='Timeframe: 1d, 7d, 30d, 60d, 90d', required=False) }} = '1d' THEN now64(3) - INTERVAL 1 DAY
+            WHEN {{ String(timeframe, '7d', description='Timeframe: 1d, 7d, 30d, 60d, 90d', required=False) }} = '7d' THEN now64(3) - INTERVAL 7 DAY
+            WHEN {{ String(timeframe, '7d', description='Timeframe: 1d, 7d, 30d, 60d, 90d', required=False) }} = '30d' THEN now64(3) - INTERVAL 30 DAY
+            WHEN {{ String(timeframe, '7d', description='Timeframe: 1d, 7d, 30d, 60d, 90d', required=False) }} = '60d' THEN now64(3) - INTERVAL 60 DAY
+            WHEN {{ String(timeframe, '7d', description='Timeframe: 1d, 7d, 30d, 60d, 90d', required=False) }} = '90d' THEN now64(3) - INTERVAL 90 DAY
+            ELSE now64(3) - INTERVAL 7 DAY
+        END
+    GROUP BY minute
+    ORDER BY minute ASC
+TYPE ENDPOINT
+

@@ -1,0 +1,18 @@
+NODE endpoint
+SQL >
+    %
+    SELECT 
+        provider_name,
+        formatDateTime(toDate(timestamp), '%Y-%m-%d') AS date,
+        count() AS total_calls,
+        countIf(http_status_code >= 200 AND http_status_code < 300) AS success_count,
+        countIf(error_message IS NOT NULL) AS error_count,
+        round(countIf(http_status_code >= 200 AND http_status_code < 300) * 100.0 / count(), 2) AS success_rate_percent,
+        round(countIf(error_message IS NOT NULL) * 100.0 / count(), 2) AS error_rate_percent
+    FROM api_performance
+    WHERE organization_id = {{ String(orgId, 'org_001', description='Organization ID to filter by', required=True) }}
+        AND timestamp >= now64(3) - INTERVAL 90 DAY
+    GROUP BY provider_name, toDate(timestamp)
+    ORDER BY provider_name ASC, date ASC
+TYPE ENDPOINT
+

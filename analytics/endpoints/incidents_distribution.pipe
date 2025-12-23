@@ -1,0 +1,17 @@
+NODE endpoint
+SQL >
+    %
+    SELECT
+        impact,
+        count() AS incident_count
+    FROM incidents
+    WHERE started_at >= now() - INTERVAL {{ Int32(distribution_window_days, 30) }} DAY
+      AND status != 'resolved'
+    {% if defined(provider_names) %}
+      AND name IN {{ Array(provider_names, 'String') }}
+    {% end %}
+    GROUP BY impact
+    ORDER BY incident_count DESC
+
+TYPE ENDPOINT
+
