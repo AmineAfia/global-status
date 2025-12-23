@@ -8,6 +8,8 @@ const envSchema = z.object({
   TINYBIRD_HOST: z.string().url().default('https://api.tinybird.co'),
   LOG_LEVEL: z.enum(['debug', 'info', 'warn', 'error']).default('info'),
   HTTP_TIMEOUT: z.coerce.number().default(10000),
+  // Feature flag for Atlassian history.json metadata ingestion
+  ATLASSIAN_HISTORY_METADATA_ENABLED: z.coerce.boolean().default(false),
 });
 
 export type Config = z.infer<typeof envSchema>;

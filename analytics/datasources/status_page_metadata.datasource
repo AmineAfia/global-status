@@ -1,0 +1,22 @@
+DESCRIPTION >
+    Stores page-level metadata from history.json (page_status.page).
+    Append-only dimension table - query latest with argMax(..., ingested_at).
+    Join keys: status_page_id + provider, or provider_page_id, or url.
+
+SCHEMA >
+    status_page_id String `json:$.status_page_id`,
+    provider String `json:$.provider`,
+    provider_page_id String `json:$.provider_page_id`,
+    page_name String `json:$.page_name`,
+    url String `json:$.url`,
+    domain Nullable(String) `json:$.domain`,
+    subdomain Nullable(String) `json:$.subdomain`,
+    time_zone Nullable(String) `json:$.time_zone`,
+    headline Nullable(String) `json:$.headline`,
+    support_url Nullable(String) `json:$.support_url`,
+    source_created_at Nullable(DateTime64(3)) `json:$.source_created_at`,
+    source_updated_at Nullable(DateTime64(3)) `json:$.source_updated_at`,
+    raw String `json:$.raw`,
+    ingested_at DateTime64(3) `json:$.ingested_at` DEFAULT now64(3)
+
+

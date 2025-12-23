@@ -14,4 +14,7 @@ export function getScraper(provider: ProviderType): ScraperFn | null {
   return scraperMap[provider] ?? null;
 }
 
+// Re-export metadata functions for direct use
+export { fetchAtlassianMetadata, fetchAtlassianHistoryJson } from './atlassian-metadata';
+
 

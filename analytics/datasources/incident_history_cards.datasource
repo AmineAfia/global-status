@@ -1,0 +1,21 @@
+DESCRIPTION >
+    Stores history.json incident card payloads (message, timestamp rendering).
+    Append-only - these are summaries/cards, not canonical incident models.
+    Join key to incidents: provider_incident_id (= history.json code).
+
+SCHEMA >
+    status_page_id String `json:$.status_page_id`,
+    provider String `json:$.provider`,
+    provider_incident_id String `json:$.provider_incident_id`,
+    name String `json:$.name`,
+    impact String `json:$.impact`,
+    timestamp_raw String `json:$.timestamp_raw`,
+    message String `json:$.message`,
+    month UInt8 `json:$.month`,
+    year UInt16 `json:$.year`,
+    started_at Nullable(DateTime64(3)) `json:$.started_at`,
+    resolved_at Nullable(DateTime64(3)) `json:$.resolved_at`,
+    raw String `json:$.raw`,
+    ingested_at DateTime64(3) `json:$.ingested_at` DEFAULT now64(3)
+
+

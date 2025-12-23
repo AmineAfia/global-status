@@ -1,0 +1,35 @@
+DESCRIPTION >
+    Returns the latest component metadata for a status page.
+    Uses argMax to get the most recent ingested record per component.
+
+NODE endpoint
+SQL >
+    %
+    SELECT 
+        status_page_id,
+        provider,
+        component_id,
+        argMax(provider_page_id, ingested_at) as provider_page_id,
+        argMax(component_name, ingested_at) as component_name,
+        argMax(group_id, ingested_at) as group_id,
+        argMax(is_group, ingested_at) as is_group,
+        argMax(position, ingested_at) as position,
+        argMax(start_date, ingested_at) as start_date,
+        argMax(showcase, ingested_at) as showcase,
+        argMax(only_show_if_degraded, ingested_at) as only_show_if_degraded,
+        argMax(source_created_at, ingested_at) as source_created_at,
+        argMax(source_updated_at, ingested_at) as source_updated_at,
+        max(ingested_at) as last_ingested_at
+    FROM component_metadata
+    WHERE 1=1
+    {% if defined(status_page_id) %}
+        AND status_page_id = {{ String(status_page_id) }}
+    {% end %}
+    {% if defined(component_id) %}
+        AND component_id = {{ String(component_id) }}
+    {% end %}
+    GROUP BY status_page_id, provider, component_id
+    ORDER BY position ASC, component_name ASC
+    LIMIT {{ Int32(limit, 500) }}
+
+TYPE ENDPOINT

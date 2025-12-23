@@ -1,5 +1,5 @@
 import { BaseProvider } from './base';
-import { FetchResult, ProviderType, UnifiedStatus } from '../types';
+import { FetchResult, ProviderType, UnifiedStatus, AtlassianHistoryJson } from '../types';
 import { randomUUID } from 'crypto';
 
 export class AtlassianProvider extends BaseProvider {
@@ -18,6 +18,22 @@ export class AtlassianProvider extends BaseProvider {
   getApiUrl(baseUrl: string): string {
     if (baseUrl.includes('/api/v2')) return `${baseUrl.replace(/\/$/, '')}/summary.json`;
     return `${baseUrl.replace(/\/$/, '')}/api/v2/summary.json`;
+  }
+
+  /**
+   * Get the history.json URL for fetching metadata and incident history cards
+   */
+  getHistoryJsonUrl(baseUrl: string): string {
+    return `${baseUrl.replace(/\/$/, '')}/history.json`;
+  }
+
+  /**
+   * Fetch history.json for metadata extraction
+   * This endpoint provides rich page metadata, component info, and incident cards
+   */
+  async fetchHistoryJson(url: string): Promise<AtlassianHistoryJson> {
+    const historyUrl = this.getHistoryJsonUrl(url);
+    return this.fetchJson(historyUrl) as Promise<AtlassianHistoryJson>;
   }
 
   async fetchSnapshot(url: string): Promise<FetchResult> {
